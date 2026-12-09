@@ -31,14 +31,19 @@ node .agents/skills/kids-science-video/scripts/init-episode.mjs <episode-slug> -
 1. **Topic confirmation**: Lock single clear curiosity question suitable for ages 3–6 (see [references/age-3-6-guide.md](./references/age-3-6-guide.md)). Record decisions in `brief.md`.
 2. **Research**: Use web search against authoritative sources (science museums, encyclopedias, university/astronomy/biology outreach) to gather accurate core facts.
 3. **Independent fact-check (HARD GATE)**: Write `fact-check.md` following [references/fact-check-rubric.md](./references/fact-check-rubric.md). Every claim must list its source, common kids'-book myths avoided, and verify that child-friendly analogies never teach false science.
-4. **Outline & screenplay -> `storyboard.json`**:
-   - **5-Act + IP Ritual Golden Structure**: `钩子 4s -> 3秒招牌亮相（小豆芽 & 云朵博士报家门）-> 提问 4s -> 对话科普 35–135s (双角色分工：小豆芽天真猜错/发问 + 云朵博士魔法实验解惑) -> 顺口溜 15–20s -> 互动 & 固定片尾 IP 口号 10–15s`（具体台词模板见 [series/series-bible.json](./series/series-bible.json) 的 `ipRituals`）。
+4. **Outline & screenplay -> `storyboard.json` (Edutainment 2.0 · Story-Quest, NEVER Lecture!)**:
+   - **5-Act Edutainment + IP Ritual Golden Structure**:
+     1. **搞笑翻车小事件 (`0–8s`)**: Act out the child's naive/silly misconception into a funny visual mishap first (make kids laugh — NEVER kill the joke in 1 second to start lecturing!).
+     2. **3秒招牌亮相 (`8–11s`)**: Fixed roll call (`我是爱问为什么的小豆芽！` / `我是会变魔法的云朵博士！`).
+     3. **拟人小精灵大闯关 + 1次屏幕互动游戏 (`11–55s`)**: Turn invisible science concepts into **cute living cartoon sprites with funny mishaps** (NEVER abstract lines/diagrams/classroom jargon). Cap 云朵博士 to **<= 2 short lines at a time**, weave rich onomatopoeia (`咕噜咕噜、咚、阿嚏、咻——`), and include **1 screen-participation game** (`小朋友快帮我数 3-2-1 / 对着屏幕吹一口气呼——！`).
+     4. **拍手动作儿歌 (`55–70s`)**: High-energy clapping/jumping action rhyme kids can imitate.
+     5. **固定IP口号 + 招牌圆孔黑屏眨眼「叮~」收尾 (`70–80s`)**: End Pack 4 with a centered close-up of 小豆芽 giving a **cheeky wink (`眨眼调皮表情`)**; `assemble-video.mjs` automatically applies the classic **Circular Iris-Out** (shrinking to avatar circle size -> holding on the wink + playing `series/sfx-ding.wav` `"叮~"` -> snapping to black)!
    - **Tiered Shot Pacing (ages 3–6, NO rigid uniform 2–3s cut rule)**:
-     - Rhythm / hook / rhyme / reaction shots: `2–3.5s`
-     - Dialogue Q&A shots: `3–5s`
-     - Core science mechanism / transformation shots: `5–8s` (let preschoolers see full cause-and-effect)
-     - Interactive closing pause shots: `4–6s`
-   - **MAGI-2 Multi-Shot Packing (`10–30s` per clip, recommended `15–25s`)**: Group consecutive same-scene shots into `packs[]` inside `storyboard.json` so a 90s episode needs only `4–5` `MAGI-2` calls while keeping rich 2–8s internal shot rhythm. See [references/storyboard-schema.md](./references/storyboard-schema.md).
+     - Rhythm / comedy gag / rhyme / reaction shots: `2–3.5s`
+     - Dialogue / sprite-quest shots: `3–5s`
+     - Core visual transformation / sprite cause-and-effect shots: `5–8s`
+     - Interactive screen-game & Iris-Out wink closing shots: `4–6s` (reserve final `2.4s` for centered cheeky wink)
+   - **MAGI-2 Multi-Shot Packing (`10–30s` per clip, recommended `15–25s`)**: Group consecutive same-scene shots into `packs[]` inside `storyboard.json` so an 80–90s episode needs only `4–5` `MAGI-2` calls while keeping rich 2–8s internal shot rhythm. See [references/storyboard-schema.md](./references/storyboard-schema.md).
 
 > **🚦 HUMAN GATE 1 (Mandatory)**: Present `fact-check.md` summary and the shot-by-shot narration script (`storyboard.json`) to the user. **Do NOT generate images or videos until the user approves the facts and script.**
 

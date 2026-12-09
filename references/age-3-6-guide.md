@@ -11,12 +11,17 @@ Keep the proven 5-act emotional curve and scale the middle **Dialogue Science** 
 | **120s 进阶版** | 5s | 5s | 80s (3 轮递进发现) | 15s | 15s | **120s** |
 | **180s 深度版** | 5s | 5s | 135s (3 大探索场景) | 20s | 15s | **180s** |
 
-### IP Rituals (Baked into Every Episode)
-- **3-Second Signature Roll Call** (right after the 4s Hook, never before):
+### IP Rituals & Edutainment 2.0 Rules (Baked into Every Episode)
+- **NO Classroom Lecturing**: Never have 云朵博士 explain abstract physics for 30+ seconds straight. Cap 云朵博士 to **<= 2 short lines at a time**; turn every concept into **living personified cartoon sprites** acting out a funny adventure!
+- **Act Out the Comedy Mishap First (`0–8s`)**: Let 小豆芽's silly guess happen on screen as a funny visual gag (getting splashed, turning 云朵博士 into a silly color, big sneeze "阿嚏!") before transitioning to the science quest.
+- **3-Second Signature Roll Call** (right after the funny hook, never before):
   - 小豆芽 (`host`): 「我是爱问为什么的小豆芽！」
   - 云朵博士 (`guide`): 「我是会变魔法的云朵博士！」
-- **Role Division**: 小豆芽 always asks curious questions / guesses cute misconceptions / reacts with wonder; 云朵博士 always conjures magical visual experiments and explains gently.
-- **Fixed Closing IP Sign-Off**: 「跟着小豆芽和云朵博士，每天懂一个小秘密，我们下期见，拜拜！」
+- **1 Mandatory Screen-Participation Game**: Around the middle of the episode, ask kids to help physically (`小朋友快帮我数 3、2、1！` / `对着屏幕用力吹一口气！呼——！`), with rich playful onomatopoeia (`咕噜咕噜、咚、噗噗、阿嚏、咻——`).
+- **Fixed Closing IP Sign-Off + Trademark Iris-Out Wink (`叮~`)**:
+  - Sign-off: 「跟着小豆芽和云朵博士，每天懂一个小秘密，我们下期见，拜拜！」
+  - Final `2.4s`: Centered close-up of 小豆芽 doing a **cheeky wink (`调皮眨眼`)** as a classic cartoon **Circular Iris-Out** shrinks to avatar-circle size, holds with a crisp **`叮~` (`series/sfx-ding.wav`)**, and snaps to black!
+- **High-Retention Ages 3–6 Topic Priority**: Prefer tangible, hilarious body/food/animal/daily topics (`为什么肚子饿了会咕噜咕噜叫？`, `为什么人会放屁？`, `为什么切洋葱会流眼泪？`, `为什么大象的鼻子那么长？`, `为什么云朵飘在天上不会掉下来？`) over abstract optics/physics.
 
 ## 2. Tiered Shot Length Rule (NO Uniform 2–3s Hard Cut!)
 

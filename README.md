@@ -4,9 +4,9 @@ End-to-end Agent Skill for producing **1.5–3 minute (90–180s) 1080P children
 
 ## Core Workflow (7 Stages · 3 Phases · 2 Human Gates)
 
-1. **Phase I — Content, Fact-Checking & Storyboard (0 AI Credits)**
+1. **Phase I — Edutainment 2.0 Storyboard & Fact-Checking (0 AI Credits)**
    - Authoritative science fact-checking (`fact-check.md`, zero kids'-book myths)
-   - 5-Act + IP Ritual Golden Structure (`Hook 4s → 3s Character Roll Call → Question 4s → Dialogue Science → Rhyme → Interactive & IP Sign-Off`)
+   - **Edutainment 2.0 Story-Quest Structure** (NO classroom lecturing): `Funny Comedy Mishap (0–8s) → 3s IP Roll Call → Personified Sprite Adventure + 1 Screen-Participation Game → Clapping Action Rhyme → Fixed IP Sign-Off + Trademark Circular Iris-Out Wink ("叮~")`
    - Tiered shot length (`rhythm 2–3.5s` / `dialogue 3–5s` / `mechanism 5–8s` / `interactive 4–6s`) packed into `10–30s` `MAGI-2` multi-shot packs
    - **Human Gate 1**: Script & fact approval before spending credits
 2. **Phase II — Series Character & Voice Masters**

@@ -18,6 +18,10 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, extname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
+const DEFAULT_DING_SFX = resolve(SCRIPT_DIR, '../series/sfx-ding.wav')
 
 const KNOWN_FFMPEG_PATHS = [
   process.env.FFMPEG_PATH,
@@ -93,7 +97,19 @@ function splitSubtitleChunks(shot) {
 }
 
 function parseArgs(argv) {
-  const opts = { storyboard: null, out: null, bgm: null, fps: 25, crf: 19, noSubtitles: false, help: false }
+  const opts = {
+    storyboard: null,
+    out: null,
+    bgm: null,
+    fps: 25,
+    crf: 19,
+    noSubtitles: false,
+    noIrisOut: false,
+    irisCx: 0.5,
+    irisCy: 0.45,
+    dingSfx: null,
+    help: false,
+  }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     const next = () => {
@@ -107,6 +123,10 @@ function parseArgs(argv) {
     else if (a === '--fps') opts.fps = Number(next())
     else if (a === '--crf') opts.crf = Number(next())
     else if (a === '--no-subtitles') opts.noSubtitles = true
+    else if (a === '--no-iris-out') opts.noIrisOut = true
+    else if (a === '--iris-cx') opts.irisCx = Number(next())
+    else if (a === '--iris-cy') opts.irisCy = Number(next())
+    else if (a === '--ding-sfx') opts.dingSfx = next()
     else throw new Error(`Unknown argument: ${a}`)
   }
   return opts
@@ -275,7 +295,18 @@ ${assEvents.join('\n')}
     inputs.push('-stream_loop', '-1', '-i', bgmPath)
   }
 
-  const vConcatLbl = opts.noSubtitles ? '[vout]' : '[vcat]'
+  const useIrisOut = !opts.noIrisOut && totalDur >= 3.5
+  const irisDur = 2.4
+  const irisStart = Math.max(0, totalDur - irisDur)
+  const dingPath = opts.dingSfx ? resolve(opts.dingSfx) : (existsSync(DEFAULT_DING_SFX) ? DEFAULT_DING_SFX : null)
+  let dingIndex = -1
+  if (useIrisOut && dingPath && existsSync(dingPath)) {
+    dingIndex = inputCounter++
+    inputs.push('-i', dingPath)
+  }
+
+  const vPreIrisLbl = useIrisOut ? '[vpreiris]' : '[vout]'
+  const vConcatLbl = opts.noSubtitles ? vPreIrisLbl : '[vcat]'
   if (vLabels.length === 1) {
     filters.push(`${vLabels[0]}setpts=PTS-STARTPTS${vConcatLbl}`)
   } else {
@@ -284,7 +315,20 @@ ${assEvents.join('\n')}
 
   if (!opts.noSubtitles) {
     const escapedAss = escapeAssFilterPath(assPath)
-    filters.push(`${vConcatLbl}ass='${escapedAss}'[vout]`)
+    filters.push(`${vConcatLbl}ass='${escapedAss}'${vPreIrisLbl}`)
+  }
+
+  if (useIrisOut) {
+    const cx = Math.round(480 * opts.irisCx)
+    const cy = Math.round(270 * opts.irisCy)
+    // Shrinks full-screen -> avatar circle (0..0.85s), holds on cheeky wink (0.85..1.95s), snaps to black (1.95..2.40s)
+    const alphaExpr = `clip((hypot(X-${cx}\\,Y-${cy})-if(lt(T\\,0.85)\\,300-272.94*T\\,if(lt(T\\,1.95)\\,68\\,max(0\\,68*(2.4-T)/0.45))))*64\\,0\\,255)`
+    filters.push(
+      `color=c=black:s=480x270:d=${irisDur.toFixed(3)}:r=${opts.fps},format=rgba,` +
+      `geq=r=0:g=0:b=0:a='${alphaExpr}',scale=1920:1080:flags=bilinear,` +
+      `setpts=PTS+${irisStart.toFixed(3)}/TB[iris_mask];` +
+      `${vPreIrisLbl}[iris_mask]overlay=0:0:enable='gte(t,${irisStart.toFixed(3)})':eof_action=pass[vout]`
+    )
   }
 
   if (aLabels.length === 1) {
@@ -293,13 +337,23 @@ ${assEvents.join('\n')}
     filters.push(`${aLabels.join('')}concat=n=${aLabels.length}:v=0:a=1,volume=1.0[vo_all]`)
   }
 
-  let finalAudioLabel = '[vo_all]'
+  let baseAudioLabel = '[vo_all]'
   if (bgmIndex >= 0) {
     filters.push(
       `[vo_all]asplit=2[vo_main][vo_sc];` +
       `[${bgmIndex}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${totalDur.toFixed(3)},volume=${bgmVol.toFixed(2)},afade=t=in:st=0:d=1.2,afade=t=out:st=${Math.max(0, totalDur - 1.8).toFixed(2)}:d=1.8[bgm_raw];` +
       `[bgm_raw][vo_sc]sidechaincompress=threshold=0.03:ratio=6:attack=25:release=350[bgm_ducked];` +
-      `[vo_main][bgm_ducked]amix=inputs=2:duration=first:dropout_transition=2[aout]`
+      `[vo_main][bgm_ducked]amix=inputs=2:duration=first:dropout_transition=2[a_with_bgm]`
+    )
+    baseAudioLabel = '[a_with_bgm]'
+  }
+
+  let finalAudioLabel = baseAudioLabel
+  if (dingIndex >= 0) {
+    const dingDelayMs = Math.round((irisStart + 1.05) * 1000)
+    filters.push(
+      `[${dingIndex}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.85,adelay=${dingDelayMs}|${dingDelayMs}[ding_sfx];` +
+      `${baseAudioLabel}[ding_sfx]amix=inputs=2:duration=first:dropout_transition=2,volume=1.35[aout]`
     )
     finalAudioLabel = '[aout]'
   }

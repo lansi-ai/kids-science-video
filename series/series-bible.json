@@ -6,7 +6,14 @@
       { "speaker": "host", "line": "我是爱问为什么的小豆芽！" },
       { "speaker": "guide", "line": "我是会变魔法的云朵博士！" }
     ],
-    "closingSignOff": "跟着小豆芽和云朵博士，每天懂一个小秘密，我们下期见，拜拜！"
+    "closingSignOff": "跟着小豆芽和云朵博士，每天懂一个小秘密，我们下期见，拜拜！",
+    "irisOutEnding": {
+      "enabledByDefault": true,
+      "durationSec": 2.4,
+      "winkBeatPrompt": "最后2.5秒居中近景特写小豆芽面向镜头，做一个超级可爱调皮的眨眼鬼脸微笑，背景干净温暖",
+      "dingSfxPath": "./sfx-ding.wav",
+      "dingOffsetFromTailSec": 1.05
+    }
   },
   "visualStyle": "温暖明亮的皮克斯风格 3D 绘本动画，柔和清晨自然光，圆润可爱比例，低饱和护眼高质感材质（柔焦浅景深、细腻毛绒织物与云朵绒感），画面底部 15% 保留干净空间给字幕，严禁画面中出现任何文字、字母、数字或水印",
   "characters": [
