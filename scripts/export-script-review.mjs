@@ -103,6 +103,43 @@ Usage:
 
   const md = lines.join('\n')
   writeFileSync(outPath, md, 'utf8')
+
+  // Also write a consolidated self-contained `plan.md` next to storyboard.json
+  const epDir = dirname(sbPath)
+  const planPath = resolve(epDir, 'plan.md')
+  const briefPath = resolve(epDir, 'brief.md')
+  const factPath = resolve(epDir, 'fact-check.md')
+  const briefText = existsSync(briefPath) ? readFileSync(briefPath, 'utf8').trim() : ''
+  const factText = existsSync(factPath) ? readFileSync(factPath, 'utf8').trim() : ''
+
+  const planLines = [
+    `# 完整制作方案：${sb.title || sb.episodeSlug || '未命名剧集'}`,
+    '',
+    `- **剧集标识**：\`${sb.episodeSlug || 'episode'}\``,
+    `- **目标受众**：${sb.ageGroup || '3-6'} 岁启蒙 · **目标时长**：约 ${sb.targetDurationSec || estSec} 秒（${packs.length} 个 \`MAGI-2\` 多镜头包 · ${allShots.length} 镜 · ${totalChars} 字）`,
+    '- **系列常驻母带**：直接复用 `series/host-xiaodouya.png`、`series/guide-yunduo.png`、`series/voice-xiaodouya.wav`、`series/voice-yunduo.wav`、`series/sfx-ding.wav`',
+    '',
+  ]
+  if (briefText) {
+    planLines.push('---', '', briefText, '')
+  }
+  if (factText) {
+    planLines.push('---', '', factText, '')
+  }
+  planLines.push(
+    '---',
+    '',
+    md,
+    '---',
+    '',
+    '## 技术制作管线（闸门 1 确认后执行）',
+    '',
+    '1. **LibTV 原生配音 & BGM**：上传双主角母带 → `Seed Audio 1.5` (`audio2audio`) 克隆全部台词并抽听 → `Mureka V8` 纯乐器 BGM → `generate-voiceover.mjs --provider custom` 校准时长并自动生成 `vo/pack-XX-vo.wav`。',
+    '2. **首帧 & 音频驱动对口型视频**：`Lib Image 2.6 Pro` (`image2image`, 2K) 生成各包首帧并抽检 → 上传 `vo/pack-XX-vo.wav` 连入 `MAGI-2` (`mixed2video`, 1080P) 驱动对口型生成多镜头包 → `inspect-clips.py` 网格质检。',
+    '3. **成片合成 & 招牌收尾**：`assemble-video.mjs` 自动输出 1080P `final.mp4` + `final.srt`（幼圆硬字幕 + BGM 自动闪避 + 最后 2.4 秒圆孔黑屏收缩至头像大小 + 调皮眨眼 + `sfx-ding.wav`「叮~」铃音），抽听抽帧验收后交付。',
+    ''
+  )
+  writeFileSync(planPath, planLines.join('\n'), 'utf8')
   console.log(md)
 }
 

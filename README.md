@@ -38,7 +38,7 @@ references/
   qa-checklist.md                # Pre-delivery visual, voice, lip-sync & subtitle QA
 scripts/
   init-episode.mjs               # Initialize clean episode workspace
-  export-script-review.mjs       # Export clean formatted Markdown script review table for Gate 1
+  export-script-review.mjs       # Persist complete plan.md + formatted script-review.md for Gate 1
   generate-voiceover.mjs         # Calibrate timing & pre-mix pack WAVs for MAGI-2 lip-sync
   inspect-clips.py               # OpenCV contact-sheet generator for clip QA
   assemble-video.mjs             # Final 1080P MP4 assembler with Iris-Out wink ding, BGM ducking & ASS subtitles
